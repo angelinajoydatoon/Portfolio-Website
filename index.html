@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angelina Joy Datoon | UI Engineer & Frontend Developer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Three.js for 3D Data Center -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: '#f472b6',
+                        cyberDark: '#16121e',
+                        terminalGreen: '#f472b6',
+                        accentBlue: '#e879f9'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0d0b12;
+            color: #f3f4f6;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: hidden;
+        }
+
+        /* Matrix Web Rain Canvas */
+        #matrixCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        /* Binary ASCII Name Banner */
+        .binary-banner {
+            font-family: monospace;
+            white-space: pre;
+            line-height: 1.1;
+            font-size: 7px;
+            color: #f472b6;
+            text-shadow: 0 0 6px rgba(244, 114, 182, 0.4);
+        }
+        @media (min-width: 640px) { .binary-banner { font-size: 9px; } }
+        @media (min-width: 1024px) { .binary-banner { font-size: 11px; } }
+
+        /* Active Navigation Link Highlight */
+        .nav-link.active {
+            color: #f472b6;
+            text-shadow: 0 0 6px rgba(244, 114, 182, 0.5);
+        }
+
+        /* Hologram Contact Effects */
+        .holo-card {
+            background: rgba(22, 18, 30, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(244, 114, 182, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .holo-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(244, 114, 182, 0.6);
+            box-shadow: 0 0 20px rgba(244, 114, 182, 0.15);
+        }
+
+        /* VR Archive Layout Overlay with Fade Transition */
+        .vr-overlay {
+            background: radial-gradient(circle, rgba(16, 13, 23, 0.98) 0%, rgba(9, 7, 13, 0.99) 100%);
+            transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- Global Background Web Matrix Rain -->
+    <canvas id="matrixCanvas"></canvas>
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-[#16121e]/85 backdrop-blur-md border-b border-pink-500/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-cyber font-bold text-xl tracking-wider hover:text-white transition">
+                &lt;AJD /&gt;
+            </a>
+            <div id="navContainer" class="hidden md:flex space-x-8 text-sm uppercase tracking-widest font-semibold">
+                <a href="#home" class="nav-link text-slate-300 hover:text-cyber transition" data-section="home">Home</a>
+                <a href="#about" class="nav-link text-slate-300 hover:text-cyber transition" data-section="about">About</a>
+                <a href="#projects" class="nav-link text-slate-300 hover:text-cyber transition" data-section="projects">Projects</a>
+                <a href="#contact" class="nav-link text-slate-300 hover:text-cyber transition" data-section="contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 0. HOME / LANDING SECTION -->
+    <section id="home" class="min-h-screen flex flex-col justify-center items-center text-center px-4 pt-20">
+        <div class="max-w-6xl w-full flex flex-col items-center">
+
+            <!-- Binary ASCII Art Name Banner -->
+            <div class="overflow-x-auto w-full my-4 flex justify-center">
+<pre class="binary-banner font-bold">
+ 00000   11   11   00000  000000  11      11 11   11   00000          11 000000  11   11        00000   00000  110000  00000   00000  11   11
+00   00  111  11  00      00      11      11 111  11  00   00         11 00   00  11 11        00   00 00   00   11   00   00 00   00 111  11
+0000000  11 1 11  00  000 00000   11      11 11 1 11  0000000         11 00   00   111         00   00 0000000   11   00   00 00   00 11 1 11
+00   00  11  111  00   00 00      11      11 11  111  00   00     00  11 00   00    111        00   00 00   00   11   00   00 00   00 11  111
+00   00  11   11   00000  000000  1111111 11 11   11  00   00      0000  000000    111          00000  00   00   11    00000   00000  11   11
+</pre>
+            </div>
+
+            <div class="h-1 w-32 bg-cyber my-6 rounded-full shadow-[0_0_8px_#f472b6]"></div>
+
+            <p class="text-xl sm:text-2xl text-slate-300 font-light tracking-wide">
+                UI Engineer and Front End Web Developer
+            </p>
+        </div>
+    </section>
+
+    <!-- 1. ABOUT SECTION -->
+    <section id="about" class="min-h-screen flex flex-col justify-center px-6 py-24 max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="relative group mx-auto w-full max-w-md">
+                <div class="absolute -inset-1 bg-gradient-to-r from-pink-400 to-purple-400 rounded-lg blur opacity-30 group-hover:opacity-60 transition duration-500"></div>
+                <div class="relative bg-cyberDark rounded-lg overflow-hidden border border-pink-400/30 flex items-center justify-center min-h-[400px]">
+                    <img 
+                        src="Formal.png" 
+                        alt="Angelina Joy Datoon" 
+                        class="w-full h-auto object-cover transition duration-500"
+                        onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80';"
+                    />
+                </div>
+            </div>
+
+            <div class="bg-[#14101b] rounded-lg border border-pink-500/20 shadow-2xl overflow-hidden font-mono">
+                <div class="bg-[#1f1929] px-4 py-3 flex items-center justify-between border-b border-pink-500/20">
+                    <div class="flex space-x-2">
+                        <div class="w-3 h-3 rounded-full bg-red-400/80"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-400/80"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-400/80"></div>
+                    </div>
+                    <span class="text-xs text-pink-300/70">angelina@terminal:~</span>
+                </div>
+                
+                <div class="p-6 text-sm text-slate-300 leading-relaxed space-y-4">
+                    <p class="text-pink-400 font-bold">&gt; ABOUT_ME.TXT</p>
+                    <p>
+                        Hello! I am Angelina Joy Datoon, a dedicated UI Engineer and Front End Web Developer focused on designing and engineering seamless digital visual experiences. I bridge the gap between complex visual design and high-performance front-end architecture to create accessible, modern web applications.
+                    </p>
+                    <p>
+                        With a deep passion for clean code and interactive web technologies like React, Tailwind CSS, and WebGL, I turn creative layouts into responsive, interactive realities that feel fluid and engaging across all screen dimensions.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. PROJECTS SECTION -->
+    <section id="projects" class="min-h-screen py-24 px-6 relative flex flex-col justify-center max-w-7xl mx-auto mb-16">
+        <div class="w-full relative">
+            <!-- 3D Canvas Container -->
+            <div class="relative w-full h-[680px] bg-[#0a0810] rounded-xl border border-pink-500/30 overflow-hidden shadow-[0_0_30px_rgba(244,114,182,0.1)]">
+                <div id="dataCenterCanvas" class="w-full h-full cursor-pointer"></div>
+                
+                <!-- Controls & HUD -->
+                <div class="absolute bottom-4 left-4 bg-cyberDark/90 p-3 rounded border border-pink-500/20 text-xs text-slate-300 pointer-events-none z-10">
+                    <p><i class="fa-solid fa-arrows-spin text-cyber"></i> 360° Data Center Building Structure</p>
+                    <p><i class="fa-solid fa-hand-pointer text-cyber"></i> Click any labeled node to fly inside VR view</p>
+                </div>
+
+                <!-- Clean Project Preview Card Overlay -->
+                <div id="terminalHud" class="absolute top-4 right-4 w-72 bg-[#120e1a]/90 border border-pink-500/30 rounded-xl p-4 font-mono shadow-2xl z-20 pointer-events-none backdrop-blur-md transition-all duration-300">
+                    <div id="terminalContent" class="space-y-3">
+                        <p class="text-xs text-slate-400 italic">Hover over a project node to view preview...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VR / AR ARCHIVE LAYOUT MODAL -->
+        <div id="vrModal" class="fixed inset-0 z-50 opacity-0 pointer-events-none vr-overlay flex items-center justify-center p-4 sm:p-8">
+            <div class="bg-[#14101e] border-2 border-cyber p-6 sm:p-10 rounded-2xl max-w-4xl w-full relative shadow-[0_0_60px_rgba(244,114,182,0.3)] max-h-[90vh] overflow-y-auto">
+                <button onclick="closeVRModal()" class="absolute top-6 right-6 text-slate-400 hover:text-cyber text-2xl font-bold transition">&times;</button>
+
+                <div class="flex items-center gap-3 text-xs text-cyber uppercase tracking-widest mb-3">
+                    <i class="fa-solid fa-vr-cardboard text-xl"></i>
+                    <span>VR Interior Archive Link Established</span>
+                    <span class="bg-pink-500/20 text-pink-300 text-[10px] px-2 py-0.5 rounded border border-pink-500/40">FULL ACCESS</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start mt-4">
+                    <div class="space-y-4">
+                        <div class="w-full h-64 bg-slate-900 rounded-xl overflow-hidden border border-pink-500/30 relative group shadow-inner">
+                            <img id="modalImage" src="" alt="Project Archive" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                            <span id="modalDateBadge" class="absolute bottom-3 left-3 bg-cyber/90 text-black font-bold text-xs px-3 py-1 rounded">2026</span>
+                        </div>
+                        <div class="bg-[#1a1426] p-4 rounded-lg border border-pink-500/20 text-xs text-slate-400 space-y-1">
+                            <p class="text-pink-400 font-bold mb-1">&gt; SYSTEM ARCHITECTURE LOGS</p>
+                            <p><span class="text-slate-200">Framework:</span> React 19, Tailwind CSS, Three.js</p>
+                            <p><span class="text-slate-200">Performance:</span> 99% Lighthouse Audit</p>
+                            <p><span class="text-slate-200">Deployment:</span> Edge Mesh Network</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col justify-between h-full space-y-6">
+                        <div>
+                            <h3 id="modalTitle" class="text-2xl sm:text-3xl font-bold text-white mb-2 tracking-wide">Project Name</h3>
+                            <div class="h-0.5 w-16 bg-cyber mb-4"></div>
+                            <p id="modalDesc" class="text-slate-300 text-sm leading-relaxed mb-4">
+                                Full project documentation details...
+                            </p>
+                            
+                            <div class="bg-[#120e18] p-4 rounded-lg border border-slate-800 text-xs text-slate-300 space-y-2">
+                                <p class="text-cyber font-semibold">&gt; Key Features &amp; Archive Metrics:</p>
+                                <ul id="modalFeatures" class="list-disc list-inside space-y-1 text-slate-400">
+                                    <li>Responsive spatial UI structure</li>
+                                    <li>Optimized WebGL rendering pipeline</li>
+                                    <li>Accessible screen-reader fallback</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end gap-4 pt-4 border-t border-slate-800">
+                            <button onclick="closeVRModal()" class="px-6 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-sm font-semibold transition">
+                                <i class="fa-solid fa-arrow-left mr-2"></i> Exit VR Interior
+                            </button>
+                            <a id="modalLink" href="#" target="_blank" class="px-6 py-2.5 bg-pink-500 hover:bg-pink-600 text-white font-semibold rounded-lg text-sm transition shadow-[0_0_15px_rgba(244,114,182,0.4)]">
+                                Launch Live Archive Demo <i class="fa-solid fa-arrow-up-right-from-square ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION DIVIDER / SPACING -->
+    <div class="w-full my-12 sm:my-20"></div>
+
+    <!-- 3. CONTACT SECTION -->
+    <section id="contact" class="py-32 px-6 max-w-5xl mx-auto mt-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="holo-card p-8 rounded-xl text-center flex flex-col items-center">
+                <div class="w-16 h-16 rounded-full bg-pink-500/10 border border-pink-500/30 flex items-center justify-center text-cyber text-2xl mb-4">
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+                <span class="text-xs text-slate-400 uppercase tracking-widest mb-1">Phone</span>
+                <p class="text-white font-bold text-lg">09366593815</p>
+            </div>
+
+            <div class="holo-card p-8 rounded-xl text-center flex flex-col items-center">
+                <div class="w-16 h-16 rounded-full bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-accentBlue text-2xl mb-4">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+                <span class="text-xs text-slate-400 uppercase tracking-widest mb-1">Email</span>
+                <a href="mailto:angelinajoydatoon@gmail.com" class="text-white font-bold text-sm hover:text-cyber transition break-all">
+                    angelinajoydatoon@gmail.com
+                </a>
+            </div>
+
+            <div class="holo-card p-8 rounded-xl text-center flex flex-col items-center">
+                <div class="w-16 h-16 rounded-full bg-pink-400/10 border border-pink-400/30 flex items-center justify-center text-pink-300 text-2xl mb-4">
+                    <i class="fa-brands fa-github"></i>
+                </div>
+                <span class="text-xs text-slate-400 uppercase tracking-widest mb-1">GitHub</span>
+                <p class="text-white font-bold text-lg">Angelina Joy Datoon</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-8 text-center text-xs text-slate-500 border-t border-slate-800/80">
+        <p>&copy; 2026 Angelina Joy Datoon. All rights reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        /* MATRIX BACKGROUND */
+        const canvas = document.getElementById('matrixCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const devSymbols = ['0', '1', '</>', '{ }', ';', '&&', '||', 'UI', '3D', 'JS', 'CSS', 'HTML', '=>'];
+        const fontSize = 14;
+        const columns = Math.floor(window.innerWidth / 30);
+        const drops = Array(columns).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(13, 11, 18, 0.08)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#f472b6';
+            ctx.font = `${fontSize}px monospace`;
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = devSymbols[Math.floor(Math.random() * devSymbols.length)];
+                ctx.fillText(text, i * 30, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 50);
+
+        /* NAVIGATION SCROLLSPY */
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '-20% 0px -70% 0px',
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const sectionId = entry.target.getAttribute('id');
+                    
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('data-section') === sectionId) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => observer.observe(section));
+
+        /* ----------------------------------------------------
+           3D DATA CENTER WITH SMOOTH CAMERA FLY-THROUGH
+        ---------------------------------------------------- */
+        const projectData = [
+            {
+                title: "E-Commerce Micro-Frontend",
+                date: "JAN 2026",
+                desc: "Modular UI architecture with micro-frontends and real-time state sync.",
+                img: "https://images.unsplash.com/photo-1557821552-17105176677c?auto=format&fit=crop&w=600&q=80",
+                link: "#",
+                features: ["Micro-frontend integration", "Real-time state synchronization", "Sub-100ms API cache layer"]
+            },
+            {
+                title: "3D Spatial Visualizer",
+                date: "NOV 2025",
+                desc: "WebGL telemetry canvas rendering 3D spatial node telemetry at 60fps.",
+                img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
+                link: "#",
+                features: ["Custom Three.js shaders", "60 FPS spatial rendering", "Interactive server node analytics"]
+            },
+            {
+                title: "Cyberpunk Design System",
+                date: "AUG 2025",
+                desc: "Accessible dark-mode UI kit with custom glassmorphism components.",
+                img: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80",
+                link: "#",
+                features: ["WCAG AAA Compliant", "Tailwind extension tokens", "Custom interactive micro-widgets"]
+            },
+            {
+                title: "Real-Time Telemetry HUD",
+                date: "MAY 2025",
+                desc: "High-frequency dashboard displaying WebSocket metrics stream.",
+                img: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80",
+                link: "#",
+                features: ["WebSocket stream pipeline", "Low-latency chart engine", "Sub-second update render"]
+            }
+        ];
+
+        const container = document.getElementById('dataCenterCanvas');
+        const terminalContent = document.getElementById('terminalContent');
+
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x0a0810, 0.025);
+
+        const camera = new THREE.PerspectiveCamera(55, container.clientWidth / container.clientHeight, 0.1, 1000);
+        const homeCamPos = new THREE.Vector3(0, 7, 20);
+        const homeCamTarget = new THREE.Vector3(0, 0, 0);
+        
+        let targetCamPos = homeCamPos.clone();
+        let targetLookAt = homeCamTarget.clone();
+        let currentLookAt = homeCamTarget.clone();
+
+        camera.position.copy(homeCamPos);
+        camera.lookAt(currentLookAt);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+        scene.add(ambientLight);
+
+        const centerLight = new THREE.PointLight(0xf472b6, 2.5, 40);
+        centerLight.position.set(0, 10, 0);
+        scene.add(centerLight);
+
+        // Building Structural Container
+        const buildingGroup = new THREE.Group();
+        scene.add(buildingGroup);
+
+        // Floor Grid Wireframe
+        const gridHelper = new THREE.GridHelper(36, 36, 0xf472b6, 0x221a30);
+        gridHelper.position.y = -3;
+        buildingGroup.add(gridHelper);
+
+        // Structural Wall Wireframe Pillars
+        const pillarGeo = new THREE.BoxGeometry(0.8, 12, 0.8);
+        const pillarMat = new THREE.MeshPhongMaterial({ color: 0x1f172e });
+        const pillarCoords = [
+            [-12, 3, -12], [12, 3, -12], [-12, 3, 12], [12, 3, 12]
+        ];
+        pillarCoords.forEach(pos => {
+            const pillar = new THREE.Mesh(pillarGeo, pillarMat);
+            pillar.position.set(...pos);
+            buildingGroup.add(pillar);
+        });
+
+        // Helper function to create 3D Label Sprites above each rack
+        function create3DTextSprite(titleText) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 512;
+            canvas.height = 128;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = 'rgba(22, 18, 30, 0.9)';
+            ctx.strokeStyle = '#f472b6';
+            ctx.lineWidth = 4;
+            ctx.fillRect(10, 10, 492, 108);
+            ctx.strokeRect(10, 10, 492, 108);
+
+            ctx.font = 'Bold 28px "Courier New", monospace';
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(titleText, 256, 64);
+
+            const texture = new THREE.CanvasTexture(canvas);
+            const spriteMat = new THREE.SpriteMaterial({ map: texture, transparent: true });
+            const sprite = new THREE.Sprite(spriteMat);
+            sprite.scale.set(6, 1.5, 1);
+            return sprite;
+        }
+
+        // Server Rack Creation along 4 Walls
+        const racks = [];
+        const wallPositions = [
+            { x: 0, z: -10, rotY: 0 },          // Back Wall
+            { x: 10, z: 0, rotY: -Math.PI / 2 }, // Right Wall
+            { x: 0, z: 10, rotY: Math.PI },      // Front Wall
+            { x: -10, z: 0, rotY: Math.PI / 2 }  // Left Wall
+        ];
+
+        wallPositions.forEach((wall, idx) => {
+            const data = projectData[idx % projectData.length];
+            const rackGeo = new THREE.BoxGeometry(4, 7, 1.5);
+            const rackMat = new THREE.MeshPhongMaterial({
+                color: 0x181224,
+                emissive: 0x2a103c,
+                specular: 0xf472b6,
+                shininess: 30
+            });
+            const rack = new THREE.Mesh(rackGeo, rackMat);
+            
+            rack.position.set(wall.x, 0.5, wall.z);
+            rack.rotation.y = wall.rotY;
+            rack.userData = { ...data, defaultY: 0.5 };
+
+            // Dynamic server node lights on front face
+            const lightGeo = new THREE.BoxGeometry(3.2, 0.3, 0.1);
+            const lightMat = new THREE.MeshBasicMaterial({ color: 0xf472b6 });
+            
+            for (let i = 0; i < 6; i++) {
+                const lightBar = new THREE.Mesh(lightGeo, lightMat);
+                lightBar.position.set(0, -2.2 + i * 0.9, 0.76);
+                rack.add(lightBar);
+            }
+
+            // Floating 3D Building/Rack Label
+            const labelSprite = create3DTextSprite(data.title);
+            labelSprite.position.set(0, 5.0, 0);
+            rack.add(labelSprite);
+
+            buildingGroup.add(rack);
+            racks.push(rack);
+        });
+
+        // Raycasting and Mouse Interaction
+        const raycaster = new THREE.Raycaster();
+        const mouse = new THREE.Vector2();
+        let hoveredRack = null;
+        let isTransitioning = false;
+        let selectedRackData = null;
+
+        container.addEventListener('mousemove', (e) => {
+            if (isTransitioning) return;
+
+            const rect = renderer.domElement.getBoundingClientRect();
+            mouse.x = ((e.clientX - rect.left) / container.clientWidth) * 2 - 1;
+            mouse.y = -((e.clientY - rect.top) / container.clientHeight) * 2 + 1;
+
+            raycaster.setFromCamera(mouse, camera);
+            const intersects = raycaster.intersectObjects(racks);
+
+            if (intersects.length > 0) {
+                const rack = intersects[0].object;
+                if (hoveredRack !== rack) {
+                    if (hoveredRack) hoveredRack.position.y = hoveredRack.userData.defaultY;
+                    hoveredRack = rack;
+                    hoveredRack.position.y = hoveredRack.userData.defaultY + 0.3;
+                    
+                    const data = rack.userData;
+                    
+                    terminalContent.innerHTML = `
+                        <div class="text-[11px] font-semibold text-cyber uppercase tracking-wider">${data.date}</div>
+                        <h3 class="text-base font-bold text-white leading-snug">${data.title}</h3>
+                        <div class="w-full h-32 rounded-lg overflow-hidden border border-pink-500/20 bg-slate-900 my-2">
+                            <img src="${data.img}" alt="${data.title}" class="w-full h-full object-cover" />
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">${data.desc}</p>
+                    `;
+                }
+            } else {
+                if (hoveredRack) {
+                    hoveredRack.position.y = hoveredRack.userData.defaultY;
+                    hoveredRack = null;
+                    
+                    terminalContent.innerHTML = `
+                        <p class="text-xs text-slate-400 italic">Hover over a project node to view preview...</p>
+                    `;
+                }
+            }
+        });
+
+        // Click Interaction: Ultra-Smooth Flight Directly Inside the Server Matrix
+        container.addEventListener('click', () => {
+            if (hoveredRack && !isTransitioning) {
+                isTransitioning = true;
+                selectedRackData = hoveredRack.userData;
+
+                // Obtain precise real-time coordinates of selected rack
+                const worldPos = new THREE.Vector3();
+                hoveredRack.getWorldPosition(worldPos);
+
+                // Set target position inside the center core of the server node frame
+                targetCamPos.copy(worldPos);
+                targetCamPos.y = 0.5;
+
+                // Point camera straight into the core interior
+                targetLookAt.copy(worldPos).add(new THREE.Vector3(0, 0, -1));
+
+                // Fade-in VR Overlay seamlessly at the apex of camera penetration
+                setTimeout(() => {
+                    openVRModal(selectedRackData);
+                }, 750);
+            }
+        });
+
+        function openVRModal(data) {
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalDateBadge').textContent = data.date;
+            document.getElementById('modalDesc').textContent = data.desc;
+            document.getElementById('modalImage').src = data.img;
+            document.getElementById('modalLink').href = data.link;
+
+            const featuresContainer = document.getElementById('modalFeatures');
+            featuresContainer.innerHTML = '';
+            data.features.forEach(feature => {
+                const li = document.createElement('li');
+                li.textContent = feature;
+                featuresContainer.appendChild(li);
+            });
+
+            const vrModal = document.getElementById('vrModal');
+            vrModal.classList.remove('pointer-events-none');
+            vrModal.classList.remove('opacity-0');
+            vrModal.classList.add('opacity-100');
+        }
+
+        // Exit VR interior and smoothly orbit camera back to overview mode
+        function closeVRModal() {
+            const vrModal = document.getElementById('vrModal');
+            vrModal.classList.remove('opacity-100');
+            vrModal.classList.add('opacity-0');
+            vrModal.classList.add('pointer-events-none');
+
+            targetCamPos.copy(homeCamPos);
+            targetLookAt.copy(homeCamTarget);
+
+            setTimeout(() => {
+                isTransitioning = false;
+            }, 800);
+        }
+
+        // Animation Loop with Eased Interpolation for Fluid Camera Flying
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // Rotate building continuously unless camera is executing an interior flight
+            if (!isTransitioning) {
+                buildingGroup.rotation.y += 0.003;
+            }
+
+            // Exponential dynamic damping for silky smooth cubic flight curves
+            const lerpFactor = isTransitioning ? 0.05 : 0.04;
+            camera.position.lerp(targetCamPos, lerpFactor);
+            currentLookAt.lerp(targetLookAt, lerpFactor);
+            camera.lookAt(currentLookAt);
+
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Responsive Canvas Resizing
+        window.addEventListener('resize', () => {
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        });
+    </script>
+</body>
+</html>
