@@ -26,23 +26,34 @@
         }
     </script>
     <style>
-        body {
-            background-color: #0d0b12;
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            margin: 0;
+            padding: 0;
+            background-color: #05040a; /* Darker, high-contrast base background */
             color: #f3f4f6;
             font-family: 'Courier New', Courier, monospace;
             overflow-x: hidden;
         }
 
-        /* Matrix Web Rain Canvas */
+        /* Ambient Digital Rain Canvas Background - Faded & Subtle */
         #matrixCanvas {
             position: fixed;
             top: 0;
             left: 0;
             width: 100vw;
             height: 100vh;
-            z-index: -1;
-            opacity: 0.15;
+            z-index: 0;
+            opacity: 0.15; /* Substantially dropped to avoid eye strain */
             pointer-events: none;
+            display: block;
+        }
+
+        /* Ensure content layers above background */
+        nav, section, footer, div {
+            position: relative;
+            z-index: 10;
         }
 
         /* Responsive Desktop ASCII Name Banner */
@@ -61,7 +72,7 @@
             text-shadow: 0 0 6px rgba(244, 114, 182, 0.5);
         }
 
-        /* Hologram Contact Effects */
+        /* Hologram Contact Cards */
         .holo-card {
             background: rgba(22, 18, 30, 0.85);
             backdrop-filter: blur(10px);
@@ -76,7 +87,7 @@
             box-shadow: 0 0 20px rgba(244, 114, 182, 0.15);
         }
 
-        /* VR Archive Layout Overlay with Fade Transition */
+        /* VR Archive Overlay Modal */
         .vr-overlay {
             background: radial-gradient(circle, rgba(16, 13, 23, 0.98) 0%, rgba(9, 7, 13, 0.99) 100%);
             transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
@@ -89,7 +100,7 @@
     <canvas id="matrixCanvas"></canvas>
 
     <!-- Navigation Bar -->
-    <nav class="fixed top-0 left-0 w-full z-50 bg-[#16121e]/85 backdrop-blur-md border-b border-pink-500/10">
+    <nav class="fixed top-0 left-0 w-full z-50 bg-[#0d0914]/90 backdrop-blur-md border-b border-pink-500/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
             <a href="#home" class="text-cyber font-bold text-lg sm:text-xl tracking-wider hover:text-white transition">
                 &lt;AJD /&gt;
@@ -107,14 +118,14 @@
     <section id="home" class="min-h-screen flex flex-col justify-center items-center text-center px-4 pt-20">
         <div class="max-w-6xl w-full flex flex-col items-center">
 
-            <!-- Mobile View: Clean Modern Cyberpunk Text Title -->
-            <div class="block md:hidden my-6">
+            <!-- Mobile Title -->
+            <div class="block md:hidden my-6 w-full">
                 <h1 class="text-2xl sm:text-3xl font-extrabold uppercase tracking-wider text-pink-400 drop-shadow-[0_0_12px_rgba(244,114,182,0.8)]">
                     ANGELINA JOY DATOON
                 </h1>
             </div>
 
-            <!-- Desktop View: ASCII Art Banner -->
+            <!-- Desktop ASCII Art Banner -->
             <div class="hidden md:flex w-full my-4 justify-center items-center overflow-x-auto">
 <pre class="binary-banner font-bold text-center">
  00000   11   11   00000  000000  11      11 11   11   00000          11 000000  11   11        00000   00000  110000  00000   00000  11   11
@@ -125,7 +136,7 @@
 </pre>
             </div>
 
-            <div class="h-1 w-24 sm:w-32 bg-cyber my-4 sm:my-6 rounded-full shadow-[0_0_8px_#f472b6]"></div>
+            <div class="h-1 w-full bg-cyber my-4 sm:my-6 rounded-full shadow-[0_0_12px_#f472b6]"></div>
 
             <p class="text-base sm:text-xl md:text-2xl text-slate-300 font-light tracking-wide px-2">
                 UI Engineer and Front End Web Developer
@@ -178,14 +189,13 @@
             <div class="relative w-full h-[380px] sm:h-[500px] lg:h-[680px] bg-[#0a0810] rounded-xl border border-pink-500/30 overflow-hidden shadow-[0_0_30px_rgba(244,114,182,0.1)]">
                 <div id="dataCenterCanvas" class="w-full h-full cursor-pointer"></div>
                 
-                <!-- Controls & HUD -->
                 <div class="absolute bottom-2 left-2 sm:bottom-4 sm:left-4 bg-cyberDark/90 p-2 sm:p-3 rounded border border-pink-500/20 text-[10px] sm:text-xs text-slate-300 pointer-events-none z-10">
                     <p><i class="fa-solid fa-arrows-spin text-cyber"></i> 360° Data Center Structure</p>
                     <p><i class="fa-solid fa-hand-pointer text-cyber"></i> Tap/Click labeled node to open VR view</p>
                 </div>
             </div>
 
-            <!-- Responsive Project Preview Card Overlay -->
+            <!-- Terminal HUD Project Card -->
             <div id="terminalHud" class="mt-4 lg:mt-0 lg:absolute lg:top-4 lg:right-4 w-full lg:w-72 bg-[#120e1a]/90 border border-pink-500/30 rounded-xl p-4 font-mono shadow-2xl z-20 pointer-events-none backdrop-blur-md transition-all duration-300">
                 <div id="terminalContent" class="space-y-3">
                     <p class="text-xs text-slate-400 italic">Hover/Tap over a project node to view preview...</p>
@@ -193,7 +203,7 @@
             </div>
         </div>
 
-        <!-- VR / AR ARCHIVE LAYOUT MODAL -->
+        <!-- VR MODAL -->
         <div id="vrModal" class="fixed inset-0 z-50 opacity-0 pointer-events-none vr-overlay flex items-center justify-center p-3 sm:p-8">
             <div class="bg-[#14101e] border-2 border-cyber p-4 sm:p-8 rounded-2xl max-w-4xl w-full relative shadow-[0_0_60px_rgba(244,114,182,0.3)] max-h-[90vh] overflow-y-auto">
                 <button onclick="closeVRModal()" class="absolute top-4 right-4 sm:top-6 sm:right-6 text-slate-400 hover:text-cyber text-xl sm:text-2xl font-bold transition">&times;</button>
@@ -248,7 +258,6 @@
         </div>
     </section>
 
-    <!-- SECTION DIVIDER / SPACING -->
     <div class="w-full my-8 sm:my-16"></div>
 
     <!-- 3. CONTACT SECTION -->
@@ -288,32 +297,47 @@
 
     <!-- JAVASCRIPT LOGIC -->
     <script>
-        /* MATRIX BACKGROUND */
+        /* VERY FAINT, GENTLE DIGITAL RAIN */
         const canvas = document.getElementById('matrixCanvas');
         const ctx = canvas.getContext('2d');
 
-        function resizeCanvas() {
+        const devSymbols = ['0', '1', '</>', '{ }', ';', '&&', '||', 'UI', '3D', 'JS', 'CSS', 'HTML', '=>'];
+        const fontSize = 15;
+        let columns = 0;
+        let drops = [];
+
+        function initMatrix() {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
+            
+            columns = Math.floor(canvas.width / 26);
+            drops = [];
+            for (let i = 0; i < columns; i++) {
+                drops[i] = Math.floor(Math.random() * -60);
+            }
         }
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
-
-        const devSymbols = ['0', '1', '</>', '{ }', ';', '&&', '||', 'UI', '3D', 'JS', 'CSS', 'HTML', '=>'];
-        const fontSize = 14;
-        const columns = Math.floor(window.innerWidth / 30);
-        const drops = Array(columns).fill(1);
+        
+        initMatrix();
+        window.addEventListener('resize', initMatrix);
 
         function drawMatrix() {
-            ctx.fillStyle = 'rgba(13, 11, 18, 0.08)';
+            // Heavier trail fade to prevent stark visual contrast
+            ctx.fillStyle = 'rgba(5, 4, 10, 0.22)';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            ctx.fillStyle = '#f472b6';
-            ctx.font = `${fontSize}px monospace`;
+            ctx.font = `bold ${fontSize}px "Courier New", monospace`;
 
             for (let i = 0; i < drops.length; i++) {
                 const text = devSymbols[Math.floor(Math.random() * devSymbols.length)];
-                ctx.fillText(text, i * 30, drops[i] * fontSize);
+                
+                // Muted colors to drastically reduce brightness & glare
+                if (Math.random() > 0.85) {
+                    ctx.fillStyle = '#9d4edd'; // Soft ambient purple
+                } else {
+                    ctx.fillStyle = '#be185d'; // Deep muted pink
+                }
+
+                ctx.fillText(text, i * 26, drops[i] * fontSize);
 
                 if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
                     drops[i] = 0;
@@ -321,7 +345,9 @@
                 drops[i]++;
             }
         }
-        setInterval(drawMatrix, 50);
+        
+        // Steady, gentle 12 FPS interval
+        setInterval(drawMatrix, 85);
 
         /* NAVIGATION SCROLLSPY */
         const sections = document.querySelectorAll('section');
@@ -443,7 +469,6 @@
             buildingGroup.add(pillar);
         });
 
-        // Helper function to create 3D Label Sprites above each rack
         function create3DTextSprite(titleText) {
             const canvas = document.createElement('canvas');
             canvas.width = 512;
@@ -493,7 +518,6 @@
             rack.rotation.y = wall.rotY;
             rack.userData = { ...data, defaultY: 0.5 };
 
-            // Dynamic server node lights on front face
             const lightGeo = new THREE.BoxGeometry(3.2, 0.3, 0.1);
             const lightMat = new THREE.MeshBasicMaterial({ color: 0xf472b6 });
             
@@ -503,7 +527,6 @@
                 rack.add(lightBar);
             }
 
-            // Floating 3D Building/Rack Label
             const labelSprite = create3DTextSprite(data.title);
             labelSprite.position.set(0, 5.0, 0);
             rack.add(labelSprite);
